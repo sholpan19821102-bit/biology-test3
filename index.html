@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Биология тесті</title>
+<style>
+body { font-family: Arial; background: #e8f5e9; text-align: center; }
+.quiz { background: white; padding: 20px; margin: 40px auto; width: 60%; border-radius: 12px; }
+button { padding: 10px 20px; margin-top: 20px; font-size: 16px; }
+#timer { font-size: 22px; color: red; margin-bottom: 15px; }
+#result { font-size: 20px; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<div class="quiz">
+<h2>🧪 Биология тесті</h2>
+
+<div id="timer">Қалған уақыт: 01:00</div>
+
+<p>1. митохондрияның құрылысын ата?:</p>
+<input type="radio" name="q1" value="A"> Ядро<br>
+<input type="radio" name="q1" value="B"> Рибосома<br>
+<input type="radio" name="q1" value="C"> Митохондрия<br>
+<input type="radio" name="q1" value="D"> Лизосома<br>
+
+<p>2. РНҚ ның қызметі:</p>
+<input type="radio" name="q2" value="A"> Ақпарат сақтау<br>
+<input type="radio" name="q2" value="B"> Энергия өндіру<br>
+<input type="radio" name="q2" value="C"> Қорғаныс<br>
+<input type="radio" name="q2" value="D"> Қозғалыс<br>
+
+<p>3. Жүректің қызметі?</p>
+<input type="radio" name="q3" value="A"> Ядро<br>
+<input type="radio" name="q3" value="B"> Хлоропласт<br>
+<input type="radio" name="q3" value="C"> Митохондрия<br>
+<input type="radio" name="q3" value="D"> Вакуоль<br>
+
+<p>4. Фотосинтез процесі қайда жүреді?</p>
+<input type="radio" name="q4" value="A"> Гендер<br>
+<input type="radio" name="q4" value="B"> Тамақ<br>
+<input type="radio" name="q4" value="C"> Жас<br>
+<input type="radio" name="q4" value="D"> Ауа райы<br>
+
+<p>5. Лизосоманың құрылымын ата?:</p>
+<input type="radio" name="q5" value="A"> Ұлпа<br>
+<input type="radio" name="q5" value="B"> Мүше<br>
+<input type="radio" name="q5" value="C"> Жасуша<br>
+<input type="radio" name="q5" value="D"> Жүйе<br>
+
+<button onclick="checkAnswers()">Нәтиже көру</button>
+
+<p id="result"></p>
+</div>
+
+<script>
+let time = 60; // секунд
+let timerDisplay = document.getElementById("timer");
+
+let countdown = setInterval(function() {
+    let minutes = Math.floor(time / 60);
+    let seconds = time % 60;
+
+    timerDisplay.innerText = 
+    "Қалған уақыт: " + 
+    String(minutes).padStart(2, '0') + ":" + 
+    String(seconds).padStart(2, '0');
